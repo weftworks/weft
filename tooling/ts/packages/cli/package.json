@@ -1,0 +1,19 @@
+{
+    "name": "@weftworks/cli",
+    "version": "0.0.1",
+    "type": "module",
+    "bin": {
+        "weft": "./src/index.ts"
+    },
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.json"
+    },
+    "dependencies": {
+        "@weftworks/compiler": "workspace:*",
+        "@weftworks/core": "workspace:*",
+        "@weftworks/schema": "workspace:*"
+    }
+}

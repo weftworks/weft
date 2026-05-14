@@ -1,0 +1,41 @@
+plugins {
+    id "net.minecraftforge.gradle"
+}
+
+base {
+    archivesName = "weft-runtime"
+}
+
+minecraft {
+    mappings channel: "official", version: "1.20.1"
+
+    runs {
+        client {
+            workingDirectory project.file("run")
+            property "forge.logging.markers", "REGISTRIES"
+            property "forge.logging.console.level", "debug"
+
+            mods {
+                weft_runtime {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        server {
+            workingDirectory project.file("run")
+            property "forge.logging.markers", "REGISTRIES"
+            property "forge.logging.console.level", "debug"
+
+            mods {
+                weft_runtime {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.4.10"
+}

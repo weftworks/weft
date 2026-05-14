@@ -1,0 +1,29 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "empty-pack",
+      "dependencies": {
+        "@weftworks/cli": "link:@weftworks/cli",
+        "@weftworks/compiler": "link:@weftworks/compiler",
+        "@weftworks/core": "link:@weftworks/core",
+        "@weftworks/schema": "link:@weftworks/schema",
+      },
+      "devDependencies": {
+        "typescript": "^5.9.3",
+      },
+    },
+  },
+  "packages": {
+    "@weftworks/cli": ["@weftworks/cli@link:@weftworks/cli", { "bin": { "weft": "./src/index.ts" } }],
+
+    "@weftworks/compiler": ["@weftworks/compiler@link:@weftworks/compiler", {}],
+
+    "@weftworks/core": ["@weftworks/core@link:@weftworks/core", {}],
+
+    "@weftworks/schema": ["@weftworks/schema@link:@weftworks/schema", {}],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+  }
+}

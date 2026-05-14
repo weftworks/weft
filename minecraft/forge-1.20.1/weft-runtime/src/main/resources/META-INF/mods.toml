@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="weft_runtime"
+version="${file.jarVersion}"
+displayName="Weft Runtime"
+authors="Beckam White"
+description='''
+Runtime support for Weft-generated Minecraft content.
+'''
+
+[[dependencies.weft_runtime]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.weft_runtime]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
