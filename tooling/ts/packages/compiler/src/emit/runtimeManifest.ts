@@ -18,7 +18,8 @@ export function emitRuntimeManifest(operations: Operation[]): RuntimeManifest {
             .map((operation) => ({
                 id: operation.id,
                 displayName: operation.displayName,
-                maxStackSize: operation.maxStackSize ?? 64
+                maxStackSize: operation.maxStackSize ?? 64,
+                texture: operation.texture
             }))
     };
 }

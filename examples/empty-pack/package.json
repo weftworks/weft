@@ -1,20 +1,14 @@
 {
-    "name": "empty-pack",
-    "private": true,
-    "type": "module",
-    "scripts": {
-        "build": "weft build",
-        "dev": "weft build --watch",
-        "clean": "weft clean",
-        "rebuild": "weft clean && weft build"
-    },
-    "dependencies": {
-        "@weftworks/core": "link:@weftworks/core",
-        "@weftworks/compiler": "link:@weftworks/compiler",
-        "@weftworks/schema": "link:@weftworks/schema",
-        "@weftworks/cli": "link:@weftworks/cli"
-    },
-    "devDependencies": {
-        "typescript": "^5.9.3"
-    }
+  "dependencies": {
+    "@weftworks/core": "link:@weftworks/core",
+    "@weftworks/cli": "link:@weftworks/cli"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "weft build",
+    "build:pull": "weft build --pull",
+    "dev": "weft build --watch",
+    "clean": "weft clean"
+  }
 }

@@ -4,6 +4,7 @@ export type RuntimeManifestItem = {
     id: ResourceId;
     displayName?: string;
     maxStackSize: number;
+    texture?: string;
 };
 
 export type RuntimeManifest = {

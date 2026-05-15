@@ -18,6 +18,9 @@
             ],
             "@weftworks/cli": [
                 "packages/cli/src/index.ts"
+            ],
+            "@weftworks/vscode": [
+                "packages/vscode/src/extension.ts"
             ]
         }
     }

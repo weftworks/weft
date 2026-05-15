@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 rootProject.name = "weft-forge-1.20.1"
 
 include "weft-runtime"
+include "weft-dev"

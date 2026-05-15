@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { writeProjectApi } from "../projectApi";
 
 const defaultSnapshot = {
     formatVersion: 1,
@@ -58,6 +59,8 @@ export default definePack((pack) => {
         `${JSON.stringify(defaultSnapshot, null, 2)}
 `
     );
+
+    await writeProjectApi(root);
 }
 
 async function upsertPackageJson(path: string): Promise<void> {

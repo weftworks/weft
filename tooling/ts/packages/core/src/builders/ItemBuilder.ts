@@ -4,6 +4,7 @@ import type { PackContext } from "../PackContext";
 export class ItemBuilder {
     private itemDisplayName?: string;
     private itemMaxStackSize?: number;
+    private itemTexture?: string;
 
     constructor(
         private readonly context: PackContext,
@@ -14,6 +15,12 @@ export class ItemBuilder {
 
     displayName(value: string): this {
         this.itemDisplayName = value;
+        this.flush();
+        return this;
+    }
+
+    texture(path: string): this {
+        this.itemTexture = path;
         this.flush();
         return this;
     }
@@ -33,7 +40,8 @@ export class ItemBuilder {
             kind: "item.create",
             id: this.id,
             displayName: this.itemDisplayName,
-            maxStackSize: this.itemMaxStackSize
+            maxStackSize: this.itemMaxStackSize,
+            texture: this.itemTexture
         });
     }
 }

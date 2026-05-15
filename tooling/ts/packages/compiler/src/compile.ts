@@ -6,6 +6,7 @@ import { emitRuntimeManifest } from "./emit/runtimeManifest";
 import { generateTypes } from "./generate/types";
 import { validateOperations, type Diagnostic } from "./validate";
 import { createVirtualSnapshot } from "./virtualSnapshot";
+import { emitResourcepackFiles } from "./emit/resourcepack";
 
 export type CompileOptions = {
     operations: Operation[];
@@ -16,6 +17,7 @@ export type CompileOptions = {
 };
 
 export type CompileResult = {
+    success: boolean;
     emittedFiles: string[];
     diagnostics: Diagnostic[];
 };
@@ -48,6 +50,7 @@ export async function compile(options: CompileOptions): Promise<CompileResult> {
 
         if (shouldFail) {
             return {
+                success: false,
                 emittedFiles: [],
                 diagnostics
             };
@@ -60,6 +63,14 @@ export async function compile(options: CompileOptions): Promise<CompileResult> {
 
     for (const file of datapackFiles) {
         const fullPath = join(options.outputDir, "datapack", file.path);
+        await writeJsonFile(fullPath, file.content);
+        emittedFiles.push(fullPath);
+    }
+
+    const resourcepackFiles = emitResourcepackFiles(options.operations);
+
+    for (const file of resourcepackFiles) {
+        const fullPath = join(options.outputDir, "resourcepack", file.path);
         await writeJsonFile(fullPath, file.content);
         emittedFiles.push(fullPath);
     }
@@ -85,6 +96,7 @@ export async function compile(options: CompileOptions): Promise<CompileResult> {
     }
 
     return {
+        success: true,
         emittedFiles,
         diagnostics
     };

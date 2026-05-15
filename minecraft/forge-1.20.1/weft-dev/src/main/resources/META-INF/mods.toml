@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="weft_dev"
+version="${file.jarVersion}"
+displayName="Weft Dev"
+authors="Beckam White"
+description='''
+Development bridge and snapshot exporter for Weft.
+'''
+
+[[dependencies.weft_dev]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.weft_dev]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"

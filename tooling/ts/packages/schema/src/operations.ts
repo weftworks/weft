@@ -33,6 +33,7 @@ export type ItemCreateOperation = {
     id: ResourceId;
     displayName?: string;
     maxStackSize?: number;
+    texture?: string;
 };
 
 export type Operation =
